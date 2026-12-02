@@ -1,19 +1,35 @@
 """Advent of Code Day 1 Challenge"""
 
+import os
 import pandas as pd
 import pandasql as ps
+import dotenv
+import requests
 
-# Read the input file and import the values into a pandas dataframe
-with open("day-1/input",
-          mode="r",
-          encoding="utf-8"
-          ) as f:
-    content = f.read().splitlines()
+# Load cookie value from .env file
+dotenv.load_dotenv()
 
-    df = pd.DataFrame(
-        data=content,
-        columns=["id"]
-        )
+# Define function for downloading input data
+def get_input_data(year, day):
+    """Dynamically pulls the input value for the signed in user"""
+    url = f"https://adventofcode.com/{year}/day/{day}/input"
+    cookie_value = os.getenv('COOKIE')
+    response = requests.get(
+        url=url,
+        timeout=10,
+        headers={
+            "Cookie" : cookie_value
+        }
+    ).text
+    return response
+
+
+# Download the input data and import the values into a pandas dataframe
+data = get_input_data(2026,1)
+df = pd.DataFrame(
+    data=data.splitlines(),
+    columns=["id"]
+    )
 
 ##### PART 1 #####
 

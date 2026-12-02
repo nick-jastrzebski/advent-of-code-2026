@@ -1,11 +1,29 @@
 """Advent of Code Day 2 Challenge"""
 
-# Read the input file
-with open("day-2/input",
-          mode="r",
-          encoding="utf-8"
-          ) as f:
-    program = f.read()
+import os
+import dotenv
+import requests
+
+# Load cookie value from .env file
+dotenv.load_dotenv()
+
+# Define function for downloading input data
+def get_input_data(year, day):
+    """Dynamically pulls the input value for the signed in user"""
+    url = f"https://adventofcode.com/{year}/day/{day}/input"
+    cookie_value = os.getenv('COOKIE')
+    response = requests.get(
+        url=url,
+        timeout=10,
+        headers={
+            "Cookie" : cookie_value
+        }
+    ).text
+    return response
+
+
+# Download the input data
+program = get_input_data(2026,2)
 
 # Define helper functions
 def find_waypoint(waypoint_order, waypoint):
