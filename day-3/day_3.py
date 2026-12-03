@@ -1,4 +1,4 @@
-"""Advent of Code Day 2 Challenge"""
+"""Advent of Code Day 3 Challenge"""
 
 import os
 from itertools import combinations
