@@ -1,1 +1,4 @@
+# Environment variables, contains session cookie for automated download of input
 .env
+# Locally stored input files for testing/validation
+*input*
